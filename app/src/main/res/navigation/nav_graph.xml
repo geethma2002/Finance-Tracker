@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_dashboard">
+
+    <fragment
+        android:id="@+id/navigation_dashboard"
+        android:name="com.example.financetracker.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+
+        <action
+            android:id="@+id/action_dashboard_to_transactions"
+            app:destination="@id/navigation_transactions" />
+
+        <action
+            android:id="@+id/action_dashboard_to_addTransaction"
+            app:destination="@id/navigation_budget" />
+
+        <action
+            android:id="@+id/action_dashboard_to_budget"
+            app:destination="@id/navigation_budget" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_transactions"
+        android:name="com.example.financetracker.TransactionsFragment"
+        android:label="Transactions"
+        tools:layout="@layout/fragment_transaction_list">
+
+        <action
+            android:id="@+id/action_transactions_to_addTransaction"
+            app:destination="@id/navigation_budget" />
+
+        <action
+            android:id="@+id/action_transactions_to_dashboard"
+            app:destination="@id/navigation_dashboard"
+            app:popUpTo="@id/navigation_dashboard"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_budget"
+        android:name="com.example.financetracker.BudgetFragment"
+        android:label="Budget"
+        tools:layout="@layout/fragment_budget">
+
+        <action
+            android:id="@+id/action_budget_to_dashboard"
+            app:destination="@id/navigation_dashboard"
+            app:popUpTo="@id/navigation_dashboard"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.example.financetracker.SettingsFragment"
+        android:label="Settings" />
+
+    <!-- Add Transaction Form Fragment -->
+    <fragment
+        android:id="@+id/addTransactionFragment"
+        android:name="com.example.financetracker.TransactionFormFragment"
+        android:label="@string/add_transaction"
+        tools:layout="@layout/fragment_transaction_form">
+
+        <action
+            android:id="@+id/action_addTransaction_to_transactions"
+            app:destination="@id/navigation_transactions"
+            app:popUpTo="@id/navigation_transactions"
+            app:popUpToInclusive="false" />
+    </fragment>
+</navigation>
